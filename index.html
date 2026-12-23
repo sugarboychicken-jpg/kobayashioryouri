@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>御料理 小囃子（おりょうり こばやし）｜上越市本町の小料理屋</title>
+  <meta name="description" content="新潟県上越市本町の小料理屋「御料理 小囃子（おりょうり こばやし）」。営業中は電話対応が難しいため、ご予約はLINE公式アカウントより承ります。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141210;
+      --bg-sub: #1d1a17;
+      --card: #24201c;
+      --text: #f3efe8;
+      --muted: #c8c0b4;
+      --gold: #c9a86a;
+      --line: rgba(201, 168, 106, 0.28);
+      --line-btn: #06c755;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      padding-bottom: 76px;
+    }
+    .serif { font-family: "Noto Serif JP", serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(20, 18, 16, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 68px; gap: 12px;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand-ruby { font-size: 11px; color: var(--gold); letter-spacing: 0.14em; }
+    .brand-name { font-size: 19px; font-weight: 700; letter-spacing: 0.08em; }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    .btn-line {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--line-btn); color: #fff; font-weight: 700;
+      padding: 12px 22px; border-radius: 999px; border: none; cursor: pointer;
+      font-size: 15px; transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-line:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--gold); color: var(--gold);
+      padding: 11px 20px; border-radius: 999px; font-size: 14px;
+      background: transparent; cursor: pointer;
+    }
+
+    .hero {
+      padding: 76px 0 64px;
+      background: radial-gradient(circle at top, rgba(201, 168, 106, 0.16), transparent 60%);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .hero-kicker { color: var(--gold); font-size: 13px; letter-spacing: 0.2em; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(32px, 6vw, 52px); margin: 0 0 8px; letter-spacing: 0.1em; }
+    .hero-sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .hero-notice {
+      max-width: 640px; margin: 0 auto 28px;
+      background: var(--bg-sub); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px 20px; font-size: 14px;
+    }
+    .hero-notice strong { color: var(--gold); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    .section-title { font-size: 26px; margin: 0 0 8px; letter-spacing: 0.08em; }
+    .section-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 22px;
+    }
+    .price { color: var(--gold); font-size: 26px; font-weight: 700; margin: 6px 0 12px; }
+    .menu-list { list-style: none; padding: 0; margin: 0; }
+    .menu-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .menu-list li:last-child { border-bottom: none; }
+    .menu-name { font-weight: 700; display: block; }
+    .menu-desc { color: var(--muted); font-size: 14px; }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td {
+      text-align: left; padding: 14px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top; font-size: 15px;
+    }
+    .info-table th { width: 160px; color: var(--gold); font-weight: 600; }
+
+    .reserve-box {
+      background: var(--bg-sub); border: 1px solid var(--gold);
+      border-radius: 16px; padding: 28px; text-align: center;
+    }
+    .reserve-box p { color: var(--muted); max-width: 620px; margin: 10px auto 22px; }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(20, 18, 16, 0.96);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .sticky-bar .btn-line { width: 100%; max-width: 520px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px;
+      background: #fff; color: #1b1b1b;
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .modal-head {
+      background: var(--line-btn); color: #fff;
+      padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: none; border: none; color: #fff;
+      font-size: 22px; cursor: pointer; line-height: 1;
+    }
+    .modal-body { padding: 20px; }
+    .modal-body p { margin: 0 0 12px; font-size: 14px; color: #333; }
+    textarea.template {
+      width: 100%; height: 185px; padding: 12px;
+      border: 1px solid #ccc; border-radius: 10px;
+      font-family: inherit; font-size: 13px; line-height: 1.6;
+      margin-bottom: 12px; resize: vertical;
+    }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; }
+    .btn-copy {
+      background: #f2f4f3; color: #1b1b1b; border: 1px solid #c7d0cb;
+      border-radius: 10px; padding: 11px 14px; font-weight: 700; cursor: pointer;
+    }
+    .modal-note { margin-top: 12px; font-size: 12px; color: #666; text-align: center; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .info-table th { width: 115px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-ruby">おりょうり こばやし</span>
+        <span class="brand-name serif">御料理 小囃子</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#course">コース料理</a>
+        <a href="#alacarte">単品料理</a>
+        <a href="#seats">お席・部屋</a>
+        <a href="#info">店舗情報</a>
+        <button type="button" class="btn-line" data-open-modal>LINE予約</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-kicker">JOETSU HONCHO · JAPANESE CUISINE</div>
+        <h1 class="serif">御料理 小囃子</h1>
+        <p class="hero-sub">おりょうり こばやし</p>
+        <div class="hero-notice">
+          <strong>営業中の電話対応について：</strong>調理・接客中は電話に出られない場合がございます。ご予約・お席のご相談は<strong>LINE公式アカウント</strong>よりお願いいたします。
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-line" data-open-modal>LINE公式アカウントで予約する</button>
+          <a href="#course" class="btn-outline">お料理を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="course">
+      <div class="container">
+        <h2 class="section-title serif">コース料理</h2>
+        <p class="section-lead">
+          「季節の少量多品種コース」をご用意しております。<strong>どの価格帯でも品数は変わらず、金額が上がるにつれて使用する食材のグレードや質がより上質になります。</strong>
+        </p>
+        <div class="grid-3">
+          <article class="card">
+            <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
+            <div class="price">6,000円</div>
+            <p class="menu-desc">季節の食材を少しずつ多彩に味わう基本のコース。品数はそのままに、旬の持ち味を丁寧に引き出します。</p>
+          </article>
+          <article class="card">
+            <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
+            <div class="price">8,000円</div>
+            <p class="menu-desc">品数は変わらず、より希少な旬魚や上質な食材の割合を高めたコース。接待や記念日にもおすすめです。</p>
+          </article>
+          <article class="card">
+            <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
+            <div class="price">10,000円</div>
+            <p class="menu-desc">品数はそのままに、その日一番の厳選素材・特選部位を惜しみなく盛り込んだ最上質プランです。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="alacarte">
+      <div class="container">
+        <h2 class="section-title serif">単品料理・お飲み物</h2>
+        <p class="section-lead">仕入れ状況により内容が変わります。詳細は店頭またはLINEにてお尋ねください。</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="serif" style="margin:0 0 10px;">単品料理</h3>
+            <ul class="menu-list">
+              <li>
+                <span class="menu-name">お造り盛り合わせ</span>
+                <span class="menu-desc">その日の仕入れに合わせた旬の鮮魚</span>
+              </li>
+              <li>
+                <span class="menu-name">焼き物・揚げ物</span>
+                <span class="menu-desc">素材の火入れにこだわった一品料理</span>
+              </li>
+              <li>
+                <span class="menu-name">酒肴・お食事もの</span>
+                <span class="menu-desc">お酒と相性の良い小鉢や〆のお料理</span>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="serif" style="margin:0 0 10px;">お飲み物</h3>
+            <ul class="menu-list">
+              <li>
+                <span class="menu-name">日本酒・地酒</span>
+                <span class="menu-desc">新潟県産を中心に料理に合う銘柄をご用意</span>
+              </li>
+              <li>
+                <span class="menu-name">焼酎・梅酒・ワイン</span>
+                <span class="menu-desc">ロック・水割り・ソーダ割りなど各種</span>
+              </li>
+              <li>
+                <span class="menu-name">ビール・ソフトドリンク</span>
+                <span class="menu-desc">お食事のスタートやノンアルコールにも対応</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="seats">
+      <div class="container">
+        <h2 class="section-title serif">お席・部屋数と収容人数</h2>
+        <p class="section-lead">おひとり様からグループまで、用途に合わせてご案内いたします。</p>
+        <div class="card">
+          <table class="info-table">
+            <tr>
+              <th>部屋数・構成</th>
+              <td>カウンター席／お座敷・個室（詳細は仕入れ・予約状況によりご案内）</td>
+            </tr>
+            <tr>
+              <th>収容人数</th>
+              <td>店舗全体で最大18名様程度（人数やお席のレイアウトはお気軽にLINEでご相談ください）</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="info">
+      <div class="container">
+        <h2 class="section-title serif">店舗情報・SNS</h2>
+        <div class="card">
+          <table class="info-table">
+            <tr>
+              <th>店名</th>
+              <td>御料理 小囃子（おりょうり こばやし）</td>
+            </tr>
+            <tr>
+              <th>住所</th>
+              <td>新潟県上越市本町周辺（詳細はGoogleマップをご確認ください）</td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>Googleビジネスプロフィール（Googleマップ）の最新表示をご確認ください</td>
+            </tr>
+            <tr>
+              <th>定休日</th>
+              <td>毎週 日曜日・水曜日</td>
+            </tr>
+            <tr>
+              <th>ご予約方法</th>
+              <td>LINE公式アカウント（営業中の電話対応は控えさせていただいております）</td>
+            </tr>
+            <tr>
+              <th>Instagram</th>
+              <td>旬の食材や日々の様子は <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" style="color:var(--gold); text-decoration:underline;">Instagram</a> でも発信しています</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="reserve-box">
+          <h2 class="section-title serif" style="margin-bottom:6px;">ご予約・空席のご相談</h2>
+          <p>営業中は電話に出られないことが多いため、LINE公式アカウントからのご連絡が一番確実です。テンプレートをコピーしてそのままお送りください。</p>
+          <button type="button" class="btn-line" data-open-modal>LINE予約テンプレートを開く</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-bar">
+    <button type="button" class="btn-line" data-open-modal>LINE公式アカウントで予約する</button>
+  </div>
+
+  <div class="modal-backdrop" id="lineModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="modalTitle">LINE公式アカウントでご予約</span>
+        <button type="button" class="modal-close" id="closeModal" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>下の予約テンプレートをコピーして、LINEのトーク画面に貼り付けてお送りいただくとスムーズです。</p>
+        <textarea class="template" id="reserveTemplate">【ご予約希望】
+お名前：
+人数：
+ご希望日時：
+コース希望：季節の少量多品種コース（6,000円 / 8,000円 / 10,000円）／単品希望
+アレルギー・苦手な食材：
+ご連絡先（電話番号）：</textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn-copy" id="copyTemplate">テンプレートをコピーする</button>
+          <a class="btn-line" href="https://lin.ee/Z49Xxow" target="_blank" rel="noopener noreferrer">LINEアプリを開いて予約する</a>
+        </div>
+        <div class="modal-note">※お店からの返信をもってご予約確定となります。</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("lineModal");
+    const openBtns = document.querySelectorAll("[data-open-modal]");
+    const closeBtn = document.getElementById("closeModal");
+    const copyBtn = document.getElementById("copyTemplate");
+    const templateEl = document.getElementById("reserveTemplate");
+
+    openBtns.forEach((btn) => {
+      btn.addEventListener("click", () => modal.classList.add("open"));
+    });
+    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(templateEl.value);
+        copyBtn.textContent = "コピーしました！";
+      } catch {
+        templateEl.select();
+        document.execCommand("copy");
+        copyBtn.textContent = "コピーしました！";
+      }
+      setTimeout(() => {
+        copyBtn.textContent = "テンプレートをコピーする";
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
