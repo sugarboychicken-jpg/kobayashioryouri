@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #141210;
-      --bg-sub: #1d1a17;
-      --card: #24201c;
-      --text: #f3efe8;
-      --muted: #c8c0b4;
-      --gold: #c9a86a;
-      --line: rgba(201, 168, 106, 0.28);
+      --bg: #f7f4ee;
+      --bg-sub: #efeae0;
+      --card: #ffffff;
+      --text: #231f1a;
+      --muted: #5e564c;
+      --gold: #9f7b3a;
+      --line: rgba(159, 123, 58, 0.28);
       --line-btn: #06c755;
     }
     * { box-sizing: border-box; }
@@ -35,7 +35,7 @@
 
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(20, 18, 16, 0.92);
+      background: rgba(247, 244, 238, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
     }
@@ -58,60 +58,108 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: 1px solid var(--gold); color: var(--gold);
       padding: 11px 20px; border-radius: 999px; font-size: 14px;
-      background: transparent; cursor: pointer;
+      background: #fff; cursor: pointer;
     }
 
     .hero {
-      padding: 76px 0 64px;
-      background: radial-gradient(circle at top, rgba(201, 168, 106, 0.16), transparent 60%);
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at top, rgba(159, 123, 58, 0.14), transparent 65%);
       border-bottom: 1px solid var(--line);
       text-align: center;
     }
     .hero-kicker { color: var(--gold); font-size: 13px; letter-spacing: 0.2em; margin-bottom: 10px; }
     .hero h1 { font-size: clamp(32px, 6vw, 52px); margin: 0 0 8px; letter-spacing: 0.1em; }
-    .hero-sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .hero-sub { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+    .hero-photo {
+      max-width: 680px;
+      margin: 0 auto 24px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 10px 28px rgba(35, 31, 26, 0.08);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+    .hero-photo-caption {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg-sub);
+      text-align: left;
+    }
     .hero-notice {
-      max-width: 640px; margin: 0 auto 28px;
-      background: var(--bg-sub); border: 1px solid var(--line);
+      max-width: 640px; margin: 0 auto 26px;
+      background: var(--card); border: 1px solid var(--line);
       border-radius: 12px; padding: 16px 20px; font-size: 14px;
     }
     .hero-notice strong { color: var(--gold); }
     .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    section { padding: 60px 0; border-bottom: 1px solid var(--line); }
     .section-title { font-size: 26px; margin: 0 0 8px; letter-spacing: 0.08em; }
-    .section-lead { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    .section-lead { color: var(--muted); margin: 0 0 26px; font-size: 15px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--line);
       border-radius: 14px; padding: 22px;
+      box-shadow: 0 6px 20px rgba(35, 31, 26, 0.04);
     }
-    .price { color: var(--gold); font-size: 26px; font-weight: 700; margin: 6px 0 12px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid var(--line);
+      background: var(--bg-sub);
+      border-radius: 999px;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .price { color: var(--gold); font-size: 26px; font-weight: 700; margin: 6px 0 10px; }
     .menu-list { list-style: none; padding: 0; margin: 0; }
-    .menu-list li { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .menu-list li { padding: 10px 0; border-bottom: 1px solid rgba(35,31,26,0.08); }
     .menu-list li:last-child { border-bottom: none; }
     .menu-name { font-weight: 700; display: block; }
-    .menu-desc { color: var(--muted); font-size: 14px; }
+    .menu-desc { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .dish-feature {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .dish-feature img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
 
     .info-table { width: 100%; border-collapse: collapse; }
     .info-table th, .info-table td {
       text-align: left; padding: 14px 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(35,31,26,0.08);
       vertical-align: top; font-size: 15px;
     }
     .info-table th { width: 160px; color: var(--gold); font-weight: 600; }
 
     .reserve-box {
-      background: var(--bg-sub); border: 1px solid var(--gold);
+      background: var(--card); border: 1px solid var(--gold);
       border-radius: 16px; padding: 28px; text-align: center;
     }
     .reserve-box p { color: var(--muted); max-width: 620px; margin: 10px auto 22px; }
 
     .sticky-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: rgba(20, 18, 16, 0.96);
+      background: rgba(247, 244, 238, 0.96);
       border-top: 1px solid var(--line);
       padding: 10px 16px;
       display: flex; align-items: center; justify-content: center; gap: 12px;
@@ -120,7 +168,7 @@
 
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.65);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
@@ -128,7 +176,7 @@
       width: 100%; max-width: 480px;
       background: #fff; color: #1b1b1b;
       border-radius: 16px; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
     .modal-head {
       background: var(--line-btn); color: #fff;
@@ -142,7 +190,7 @@
     .modal-body { padding: 20px; }
     .modal-body p { margin: 0 0 12px; font-size: 14px; color: #333; }
     textarea.template {
-      width: 100%; height: 185px; padding: 12px;
+      width: 100%; height: 195px; padding: 12px;
       border: 1px solid #ccc; border-radius: 10px;
       font-family: inherit; font-size: 13px; line-height: 1.6;
       margin-bottom: 12px; resize: vertical;
@@ -154,9 +202,12 @@
     }
     .modal-note { margin-top: 12px; font-size: 12px; color: #666; text-align: center; }
 
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 780px) {
       .nav-links { display: none; }
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .grid-4, .grid-2, .dish-feature { grid-template-columns: 1fr; }
       .info-table th { width: 115px; }
     }
   </style>
@@ -184,6 +235,10 @@
         <div class="hero-kicker">JOETSU HONCHO · JAPANESE CUISINE</div>
         <h1 class="serif">御料理 小囃子</h1>
         <p class="hero-sub">おりょうり こばやし</p>
+        <div class="hero-photo">
+          <img src="images/dish-yuzu.jpg" alt="柚子釜の和え物と蟹ほぐし身の盛り付け" />
+          <div class="hero-photo-caption">季節のひと皿（仕入れ・時期により内容が変わります）</div>
+        </div>
         <div class="hero-notice">
           <strong>営業中の電話対応について：</strong>調理・接客中は電話に出られない場合がございます。ご予約・お席のご相談は<strong>LINE公式アカウント</strong>よりお願いいたします。
         </div>
@@ -198,40 +253,43 @@
       <div class="container">
         <h2 class="section-title serif">コース料理</h2>
         <p class="section-lead">
-          「季節の少量多品種コース」をご用意しております。<strong>どの価格帯でも品数は変わらず、金額が上がるにつれて使用する食材のグレードや質がより上質になります。</strong>
+          「季節の少量多品種コース」をご用意しております。<strong>どの価格帯でも品数は変わらず、金額が上がるにつれて使用する食材のグレードや質がより上質になります。</strong>カウンター席限定の寿司コースも承ります。
         </p>
-        <div class="grid-3">
+        <div class="grid-4">
           <article class="card">
+            <span class="badge">基本コース</span>
             <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
-            <div class="price">6,000円</div>
+            <div class="price serif">6,000円</div>
             <p class="menu-desc">季節の食材を少しずつ多彩に味わう基本のコース。品数はそのままに、旬の持ち味を丁寧に引き出します。</p>
           </article>
           <article class="card">
+            <span class="badge">カウンター限定</span>
+            <h3 class="serif" style="margin:0;">寿司コース</h3>
+            <div class="price serif">7,000円</div>
+            <p class="menu-desc">旬の握りを中心に楽しめるカウンター席限定コース。お酒と合わせてゆっくりお召し上がりください。</p>
+          </article>
+          <article class="card">
+            <span class="badge">おすすめ</span>
             <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
-            <div class="price">8,000円</div>
+            <div class="price serif">8,000円</div>
             <p class="menu-desc">品数は変わらず、より希少な旬魚や上質な食材の割合を高めたコース。接待や記念日にもおすすめです。</p>
           </article>
           <article class="card">
+            <span class="badge">最上質</span>
             <h3 class="serif" style="margin:0;">季節の少量多品種コース</h3>
-            <div class="price">10,000円</div>
+            <div class="price serif">10,000円</div>
             <p class="menu-desc">品数はそのままに、その日一番の厳選素材・特選部位を惜しみなく盛り込んだ最上質プランです。</p>
           </article>
         </div>
+
+        <div class="card" style="margin-top: 18px;">
+          <span class="badge">要予約</span>
+          <h3 class="serif" style="margin:0;">とりあえずセット</h3>
+          <div class="price serif">2,000円</div>
+          <p class="menu-desc">お造りと小鉢料理3点のセットです。まずは一杯という方や、ご到着に合わせて軽めに始めたい方に（※要予約）。</p>
+        </div>
       </div>
     </section>
-<!-- とりあえずセット（コースカードと同系統の見た目） -->
-<div class="course-card" style="background: rgba(35, 31, 26, 0.9); border: 1px solid rgba(200, 169, 110, 0.25); border-radius: 12px; padding: 20px; margin-top: 16px;">
-  <div style="font-family: 'Shippori Mincho', 'Noto Serif JP', serif; font-size: 1.15rem; font-weight: 600; color: #f5f2eb; margin-bottom: 8px;">
-    とりあえずセット
-  </div>
-  <div style="font-family: 'Shippori Mincho', 'Noto Serif JP', serif; font-size: 1.6rem; font-weight: 700; color: #d4af6a; margin-bottom: 10px;">
-    2,000円
-  </div>
-  <p style="font-size: 0.92rem; line-height: 1.7; color: #d6d2c9; margin: 0;">
-    お造りと小鉢料理3点のセットです（※要予約）。
-  </p>
-</div>
-
 
     <section id="alacarte">
       <div class="container">
@@ -273,6 +331,17 @@
             </ul>
           </div>
         </div>
+
+        <div class="card dish-feature">
+          <img src="images/dish-yuzu.jpg" alt="季節の盛り付け例" />
+          <div>
+            <span class="badge">盛り付けの一例</span>
+            <h3 class="serif" style="margin:0 0 8px;">素材の輪郭を活かす仕立て</h3>
+            <p class="menu-desc">
+              器と食材のバランスを大切にし、余計な装飾を控えて旬の香りや味わいがまっすぐ伝わる盛り付けを心がけています。
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -306,11 +375,11 @@
             </tr>
             <tr>
               <th>住所</th>
-              <td>新潟県上越市本町周辺（詳細はGoogleマップをご確認ください）</td>
+              <td>新潟県上越市本町5丁目2-2</td>
             </tr>
             <tr>
               <th>営業時間</th>
-              <td>Googleビジネスプロフィール（Googleマップ）の最新表示をご確認ください</td>
+              <td>17:00〜22:00（最終入店 20:30／ラストオーダー 21:30）</td>
             </tr>
             <tr>
               <th>定休日</th>
@@ -356,7 +425,7 @@
 お名前：
 人数：
 ご希望日時：
-コース希望：季節の少量多品種コース（6,000円 / 8,000円 / 10,000円）／単品希望
+コース・セット希望：季節の少量多品種コース（6,000円 / 8,000円 / 10,000円）／寿司コース（7,000円）／とりあえずセット（2,000円・要予約）／単品希望
 アレルギー・苦手な食材：
 ご連絡先（電話番号）：</textarea>
         <div class="modal-actions">
